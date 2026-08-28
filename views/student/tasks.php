@@ -33,10 +33,10 @@ include __DIR__ . '/../layouts/header.php';
 include __DIR__ . '/../layouts/sidebar.php';
 ?>
 
-<div class="mb-6 flex items-center justify-between gap-4">
+<div class="mb-6 flex flex-wrap items-center justify-between gap-4">
     <div>
         <p class="text-sm font-semibold uppercase tracking-[0.3em] text-sky-600">Student tools</p>
-        <h3 class="mt-2 text-3xl font-semibold tracking-tight text-slate-900">My Tasks</h3>
+        <h3 class="mt-2 text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900">My Tasks</h3>
     </div>
 </div>
 
@@ -50,7 +50,7 @@ include __DIR__ . '/../layouts/sidebar.php';
     <?php else: ?>
         <?php foreach ($tasks as $task): ?>
             <div class="glass-card rounded-[1.75rem] border-l-4 p-6 <?= $task['status'] === 'submitted' ? 'border-emerald-500' : 'border-sky-500' ?>">
-                <div class="flex justify-between items-start">
+                <div class="flex flex-wrap justify-between items-start gap-3">
                     <div>
                         <h4 class="text-xl font-semibold text-slate-900"><?= htmlspecialchars($task['title']) ?></h4>
                         <p class="mt-1 text-sm text-slate-500">Due Date: <?= htmlspecialchars($task['due_date']) ?></p>

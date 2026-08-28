@@ -75,8 +75,13 @@ include __DIR__ . '/../layouts/sidebar.php';
         }
         .cert-bg {
             background: linear-gradient(to bottom right, #ffffff, #eff6ff);
-            border: 20px solid #0f172a;
+            border: 10px solid #0f172a;
             position: relative;
+        }
+        @media (min-width: 640px) {
+            .cert-bg {
+                border-width: 20px;
+            }
         }
         .cert-bg::before {
             content: "";
@@ -90,59 +95,59 @@ include __DIR__ . '/../layouts/sidebar.php';
         }
     </style>
 
-    <div id="certificate-container" class="mx-auto mb-10 w-full max-w-5xl bg-white p-2 shadow-2xl">
-        <div class="cert-bg cert-pattern p-16 text-center h-[700px] flex flex-col justify-center relative">
+    <div id="certificate-container" class="mx-auto mb-10 w-full max-w-5xl bg-white p-1 sm:p-2 shadow-2xl overflow-x-auto">
+        <div class="cert-bg cert-pattern p-6 sm:p-10 lg:p-16 text-center min-h-[500px] sm:min-h-[600px] lg:min-h-[700px] flex flex-col justify-center relative">
             
-            <div class="absolute top-10 left-10">
-                <i class="fa-solid fa-graduation-cap text-6xl text-sky-800"></i>
+            <div class="absolute top-4 left-4 sm:top-10 sm:left-10">
+                <i class="fa-solid fa-graduation-cap text-3xl sm:text-6xl text-sky-800"></i>
             </div>
             
-            <div class="absolute top-10 right-10 text-right">
-                <p class="font-mono text-xs text-slate-500">CERT-ID: <?= strtoupper(substr(md5($user_id . $student['start_date']), 0, 10)) ?></p>
-                <p class="font-mono text-xs text-slate-500">DATE: <?= date('F d, Y') ?></p>
+            <div class="absolute top-4 right-4 sm:top-10 sm:right-10 text-right">
+                <p class="font-mono text-[10px] sm:text-xs text-slate-500">CERT-ID: <?= strtoupper(substr(md5($user_id . $student['start_date']), 0, 10)) ?></p>
+                <p class="font-mono text-[10px] sm:text-xs text-slate-500">DATE: <?= date('F d, Y') ?></p>
             </div>
 
-            <h1 class="mb-2 text-5xl font-bold tracking-wider text-slate-900 uppercase">Certificate of Completion</h1>
-            <p class="mb-8 text-xl italic text-slate-600">This is proudly presented to</p>
+            <h1 class="mb-2 text-2xl sm:text-4xl lg:text-5xl font-bold tracking-wider text-slate-900 uppercase">Certificate of Completion</h1>
+            <p class="mb-4 sm:mb-8 text-base sm:text-xl italic text-slate-600">This is proudly presented to</p>
 
-            <h2 class="mb-8 inline-block min-w-[50%] border-b-2 border-slate-400 pb-2 text-6xl font-script text-slate-900" style="font-family: 'Great Vibes', cursive, serif;">
+            <h2 class="mb-4 sm:mb-8 inline-block min-w-[50%] border-b-2 border-slate-400 pb-2 text-3xl sm:text-5xl lg:text-6xl font-script text-slate-900" style="font-family: 'Great Vibes', cursive, serif;">
                 <?= htmlspecialchars($student['first_name'] . ' ' . $student['last_name']) ?>
             </h2>
 
-            <p class="mx-auto max-w-2xl text-xl leading-relaxed text-slate-700">
+            <p class="mx-auto max-w-2xl text-sm sm:text-base lg:text-xl leading-relaxed text-slate-700">
                 For successfully completing the internship program at <strong class="text-slate-900">InternPortal Inc.</strong> <br>
                 from <strong class="text-slate-900"><?= date('F d, Y', strtotime($student['start_date'])) ?></strong> to <strong class="text-slate-900"><?= date('F d, Y', strtotime($student['end_date'])) ?></strong>.
             </p>
             
-            <p class="mx-auto mt-4 max-w-2xl text-md text-slate-600">
+            <p class="mx-auto mt-2 sm:mt-4 max-w-2xl text-xs sm:text-sm lg:text-base text-slate-600">
                 During this period, the candidate demonstrated outstanding dedication, technical proficiency, and professional excellence.
             </p>
 
-            <div class="mt-16 flex justify-between items-end px-20">
-                <div class="text-center w-64">
+            <div class="mt-8 sm:mt-16 flex flex-col sm:flex-row justify-between items-center sm:items-end gap-6 sm:gap-4 px-4 sm:px-10 lg:px-20">
+                <div class="text-center w-48 sm:w-64">
                     <div class="mb-2 border-b border-slate-500 pb-2">
-                        <img src="https://upload.wikimedia.org/wikipedia/commons/f/fa/Signature_of_John_Hancock.svg" class="h-12 mx-auto opacity-70" alt="Signature">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/f/fa/Signature_of_John_Hancock.svg" class="h-8 sm:h-12 mx-auto opacity-70" alt="Signature">
                     </div>
-                    <p class="font-bold text-slate-800">John Hancock</p>
-                    <p class="text-sm text-slate-500">Program Director</p>
+                    <p class="font-bold text-sm sm:text-base text-slate-800">John Hancock</p>
+                    <p class="text-xs sm:text-sm text-slate-500">Program Director</p>
                 </div>
 
                 <!-- Gold Seal -->
-                <div class="relative w-32 h-32 flex items-center justify-center">
+                <div class="relative w-20 h-20 sm:w-32 sm:h-32 flex items-center justify-center flex-shrink-0">
                     <div class="absolute inset-0 rounded-full border-4 border-amber-600 bg-amber-400 shadow-lg transform rotate-45"></div>
                     <div class="absolute inset-1 flex items-center justify-center rounded-full border-2 border-amber-500 bg-amber-300">
-                        <span class="text-center font-bold leading-tight text-amber-800">
+                        <span class="text-center text-xs sm:text-sm font-bold leading-tight text-amber-800">
                             SEAL OF<br>EXCELLENCE
                         </span>
                     </div>
                 </div>
 
-                <div class="text-center w-64">
-                    <div class="mb-2 h-14 border-b border-slate-500 pb-2">
+                <div class="text-center w-48 sm:w-64">
+                    <div class="mb-2 h-10 sm:h-14 border-b border-slate-500 pb-2">
                         <!-- Placeholder for Mentor Signature -->
                     </div>
-                    <p class="font-bold text-slate-800">Mentor / Supervisor</p>
-                    <p class="text-sm text-slate-500">InternPortal Inc.</p>
+                    <p class="font-bold text-sm sm:text-base text-slate-800">Mentor / Supervisor</p>
+                    <p class="text-xs sm:text-sm text-slate-500">InternPortal Inc.</p>
                 </div>
             </div>
         </div>

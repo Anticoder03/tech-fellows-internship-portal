@@ -32,10 +32,10 @@ include __DIR__ . '/../layouts/header.php';
 include __DIR__ . '/../layouts/sidebar.php';
 ?>
 
-<div class="mb-6 flex items-center justify-between gap-4">
+<div class="mb-6 flex flex-wrap items-center justify-between gap-4">
     <div>
         <p class="text-sm font-semibold uppercase tracking-[0.3em] text-sky-600">Mentor tools</p>
-        <h3 class="mt-2 text-3xl font-semibold tracking-tight text-slate-900">Student Attendance</h3>
+        <h3 class="mt-2 text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900">Student Attendance</h3>
     </div>
 </div>
 

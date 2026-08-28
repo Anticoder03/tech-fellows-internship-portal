@@ -22,12 +22,12 @@ include __DIR__ . '/../layouts/header.php';
 include __DIR__ . '/../layouts/sidebar.php';
 ?>
 
-<div class="mb-6 flex items-center justify-between gap-4">
+<div class="mb-6 flex flex-wrap items-center justify-between gap-4">
     <div>
         <p class="text-sm font-semibold uppercase tracking-[0.3em] text-sky-600">Administration</p>
-        <h3 class="mt-2 text-3xl font-semibold tracking-tight text-slate-900">Manage Users</h3>
+        <h3 class="mt-2 text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900">Manage Users</h3>
     </div>
-    <button class="rounded-2xl bg-gradient-to-r from-sky-500 to-indigo-600 px-4 py-2.5 font-semibold text-white shadow-lg shadow-sky-500/25 transition hover:brightness-110">
+    <button class="rounded-2xl bg-gradient-to-r from-sky-500 to-indigo-600 px-4 py-2.5 font-semibold text-white shadow-lg shadow-sky-500/25 transition hover:brightness-110 text-sm sm:text-base">
         <i class="fa-solid fa-plus mr-2"></i> Add User Manually
     </button>
 </div>
@@ -35,12 +35,9 @@ include __DIR__ . '/../layouts/sidebar.php';
 <div id="alert-box" class="hidden mb-4 rounded-2xl p-4 text-sm"></div>
 
 <div class="glass-card overflow-hidden rounded-[1.75rem]">
-    <div class="flex items-center justify-between border-b border-white/70 bg-white/60 px-6 py-4">
+    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/70 bg-white/60 px-4 sm:px-6 py-4">
         <h4 class="text-lg font-semibold text-slate-900">All Registered Users</h4>
-        
-        <div class="flex space-x-2">
-            <input type="text" id="searchInput" placeholder="Search by name or email..." class="rounded-2xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-slate-900 outline-none focus:border-sky-400 focus:ring-4 focus:ring-sky-100">
-        </div>
+        <input type="text" id="searchInput" placeholder="Search by name or email..." class="w-full sm:w-auto rounded-2xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-slate-900 outline-none focus:border-sky-400 focus:ring-4 focus:ring-sky-100">
     </div>
     
     <div class="overflow-x-auto">
@@ -62,9 +59,9 @@ include __DIR__ . '/../layouts/sidebar.php';
                                 <div class="flex-shrink-0 h-10 w-10">
                                     <img class="h-10 w-10 rounded-full" src="https://ui-avatars.com/api/?name=<?= urlencode($user['first_name'].'+'.$user['last_name']) ?>&background=random" alt="">
                                 </div>
-                                <div class="ml-4">
-                                    <div class="text-sm font-medium text-gray-900 user-name"><?= htmlspecialchars($user['first_name'] . ' ' . $user['last_name']) ?></div>
-                                    <div class="text-sm text-gray-500 user-email"><?= htmlspecialchars($user['email']) ?></div>
+                                <div class="ml-4 min-w-0">
+                                    <div class="text-sm font-medium text-gray-900 user-name truncate"><?= htmlspecialchars($user['first_name'] . ' ' . $user['last_name']) ?></div>
+                                    <div class="text-xs text-gray-500 user-email truncate"><?= htmlspecialchars($user['email']) ?></div>
                                 </div>
                             </div>
                         </td>

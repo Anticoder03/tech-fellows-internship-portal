@@ -26,7 +26,7 @@ include __DIR__ . '/../layouts/header.php';
 include __DIR__ . '/../layouts/sidebar.php';
 ?>
 
-<div class="mb-6 flex items-center justify-between gap-4">
+<div class="mb-6 flex flex-wrap items-center justify-between gap-4">
     <div>
         <p class="text-sm font-semibold uppercase tracking-[0.3em] text-sky-600">Mentor tools</p>
         <h3 class="mt-2 text-3xl font-semibold tracking-tight text-slate-900">Manage Tasks</h3>
@@ -125,7 +125,7 @@ include __DIR__ . '/../layouts/sidebar.php';
 
 <!-- Create Task Modal -->
 <div id="createTaskModal" class="hidden fixed inset-0 z-50 h-full w-full overflow-y-auto bg-slate-950/40 backdrop-blur-sm">
-    <div class="relative top-20 mx-auto w-full max-w-lg rounded-[1.75rem] border border-white/70 bg-white/80 p-5 shadow-2xl">
+    <div class="relative top-20 mx-auto w-[90%] max-w-lg rounded-[1.75rem] border border-white/70 bg-white/80 p-5 shadow-2xl">
         <div class="mt-3">
             <h3 class="mb-4 text-lg font-medium leading-6 text-slate-900">Create New Task</h3>
             <form id="createTaskForm">
@@ -153,7 +153,7 @@ include __DIR__ . '/../layouts/sidebar.php';
 
 <!-- Grade Modal -->
 <div id="gradeModal" class="hidden fixed inset-0 z-50 h-full w-full overflow-y-auto bg-slate-950/40 backdrop-blur-sm">
-    <div class="relative top-20 mx-auto w-96 rounded-[1.75rem] border border-white/70 bg-white/80 p-5 shadow-2xl">
+    <div class="relative top-20 mx-auto w-[90%] max-w-sm rounded-[1.75rem] border border-white/70 bg-white/80 p-5 shadow-2xl">
         <div class="mt-3">
             <h3 class="mb-4 text-lg font-medium leading-6 text-slate-900">Grade Assignment</h3>
             <form id="gradeForm">

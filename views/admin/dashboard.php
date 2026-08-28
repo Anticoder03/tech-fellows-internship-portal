@@ -55,7 +55,7 @@ include __DIR__ . '/../layouts/sidebar.php';
     <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
         <div>
             <p class="text-sm font-semibold uppercase tracking-[0.3em] text-sky-600">Administration</p>
-            <h3 class="mt-2 text-3xl font-semibold tracking-tight text-slate-900 md:text-4xl">Admin Dashboard</h3>
+            <h3 class="mt-2 text-2xl sm:text-3xl md:text-4xl font-semibold tracking-tight text-slate-900">Admin Dashboard</h3>
             <p class="mt-3 max-w-2xl text-sm leading-6 text-slate-600">Monitor platform growth, student activity, and mentor coverage through a cleaner, more expressive interface.</p>
         </div>
         <div class="grid grid-cols-2 gap-3 text-sm sm:grid-cols-3">

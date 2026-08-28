@@ -29,10 +29,10 @@ include __DIR__ . '/../layouts/header.php';
 include __DIR__ . '/../layouts/sidebar.php';
 ?>
 
-<div class="mb-6 flex items-center justify-between gap-4">
+<div class="mb-6 flex flex-wrap items-center justify-between gap-4">
     <div>
         <p class="text-sm font-semibold uppercase tracking-[0.3em] text-sky-600">Mentor tools</p>
-        <h3 class="mt-2 text-3xl font-semibold tracking-tight text-slate-900">My Students</h3>
+        <h3 class="mt-2 text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900">My Students</h3>
     </div>
 </div>
 
@@ -64,10 +64,10 @@ include __DIR__ . '/../layouts/sidebar.php';
                                     <div class="flex-shrink-0 h-10 w-10">
                                         <img class="h-10 w-10 rounded-full" src="https://ui-avatars.com/api/?name=<?= urlencode($student['first_name'].'+'.$student['last_name']) ?>&background=random" alt="">
                                     </div>
-                                    <div class="ml-4">
-                                        <div class="text-sm font-medium text-gray-900"><?= htmlspecialchars($student['first_name'] . ' ' . $student['last_name']) ?></div>
-                                        <div class="text-sm text-gray-500"><?= htmlspecialchars($student['email']) ?></div>
-                                    </div>
+                                    <div class="ml-4 min-w-0">
+                                    <div class="text-sm font-medium text-gray-900 truncate"><?= htmlspecialchars($student['first_name'] . ' ' . $student['last_name']) ?></div>
+                                    <div class="text-xs text-gray-500 truncate"><?= htmlspecialchars($student['email']) ?></div>
+                                </div>
                                 </div>
                             </td>
                             <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-500">

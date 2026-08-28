@@ -76,76 +76,94 @@ include __DIR__ . '/../layouts/header.php';
 include __DIR__ . '/../layouts/sidebar.php';
 ?>
 
-<div class="page-hero" style="margin-bottom: 2rem;">
-    <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
-        <div style="display: flex; align-items: center; justify-content: center; height: 48px; width: 48px; border-radius: 12px; background-color: var(--neo-primary); color: white; box-shadow: var(--neo-shadow-sm);">
-            <i class="fa-solid fa-chart-line" style="font-size: 1.5rem;"></i>
+<div class="page-hero mb-6 overflow-hidden rounded-[2rem] border border-white/70 p-6 shadow-[0_20px_60px_rgba(15,23,42,0.08)] sm:p-8">
+    <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+        <div class="max-w-2xl">
+            <p class="section-label">Student overview</p>
+        <h1 class="mt-3 text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight text-slate-900">Your internship, organized in one place</h1>
+        <p class="mt-3 max-w-xl text-sm leading-6 text-slate-600 sm:text-base">See your progress, upcoming work, attendance, and recent activity at a glance with a cleaner, faster dashboard.</p>
         </div>
-        <div>
-            <h1 style="font-size: 1.875rem; font-weight: 700; margin: 0; color: var(--neo-text-primary);">Dashboard</h1>
-            <p style="margin: 0.25rem 0 0; color: var(--neo-text-secondary); font-size: 0.95rem;">Track your internship progress and performance</p>
+
+        <div class="grid grid-cols-2 gap-3 sm:min-w-[300px]">
+            <div class="rounded-2xl border border-white/70 bg-white/70 px-4 py-3 shadow-sm backdrop-blur">
+                <p class="text-xs font-semibold uppercase tracking-[0.22em] text-slate-500">Tasks</p>
+                <p class="mt-2 text-2xl font-bold text-slate-900"><?= (int) $pending_tasks ?></p>
+            </div>
+            <div class="rounded-2xl border border-white/70 bg-white/70 px-4 py-3 shadow-sm backdrop-blur">
+                <p class="text-xs font-semibold uppercase tracking-[0.22em] text-slate-500">Attendance</p>
+                <p class="mt-2 text-2xl font-bold text-slate-900"><?= (int) $attendance_rate ?>%</p>
+            </div>
         </div>
     </div>
 </div>
 
 <!-- Stats Grid -->
-<div style="display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); margin-bottom: 2rem;">
+<div class="grid gap-5 sm:grid-cols-2 xl:grid-cols-3 mb-6">
     <!-- Pending Tasks Card -->
-    <div class="neo-card" style="display: flex; align-items: center; gap: 1rem;">
-        <div style="display: flex; align-items: center; justify-content: center; height: 56px; width: 56px; border-radius: 14px; background-color: var(--neo-primary); color: white; box-shadow: var(--neo-shadow-sm);">
-            <i class="fa-solid fa-list-check" style="font-size: 1.5rem;"></i>
-        </div>
-        <div>
-            <h4 style="font-size: 1.75rem; font-weight: 700; margin: 0; color: var(--neo-primary);"><?= $pending_tasks ?></h4>
-            <div style="color: var(--neo-text-secondary); font-size: 0.9rem;">Pending Tasks</div>
+    <div class="stat-card p-5">
+        <div class="flex items-center gap-4">
+            <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-sky-500 to-indigo-600 text-white shadow-lg shadow-sky-500/30">
+                <i class="fa-solid fa-list-check text-2xl"></i>
+            </div>
+            <div>
+                <p class="text-sm font-semibold uppercase tracking-[0.24em] text-slate-500">Pending tasks</p>
+                <h4 class="mt-1 text-3xl font-bold text-slate-900"><?= (int) $pending_tasks ?></h4>
+            </div>
         </div>
     </div>
 
     <!-- Attendance Rate Card -->
-    <div class="neo-card" style="display: flex; align-items: center; gap: 1rem;">
-        <div style="display: flex; align-items: center; justify-content: center; height: 56px; width: 56px; border-radius: 14px; background-color: var(--neo-success); color: white; box-shadow: var(--neo-shadow-sm);">
-            <i class="fa-solid fa-calendar-check" style="font-size: 1.5rem;"></i>
-        </div>
-        <div>
-            <h4 style="font-size: 1.75rem; font-weight: 700; margin: 0; color: var(--neo-success);"><?= $attendance_rate ?>%</h4>
-            <div style="color: var(--neo-text-secondary); font-size: 0.9rem;">Attendance Rate</div>
+    <div class="stat-card p-5">
+        <div class="flex items-center gap-4">
+            <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-500 text-white shadow-lg shadow-emerald-500/30">
+                <i class="fa-solid fa-calendar-check text-2xl"></i>
+            </div>
+            <div>
+                <p class="text-sm font-semibold uppercase tracking-[0.24em] text-slate-500">Attendance rate</p>
+                <h4 class="mt-1 text-3xl font-bold text-slate-900"><?= (int) $attendance_rate ?>%</h4>
+            </div>
         </div>
     </div>
 
     <!-- Latest Grade Card -->
-    <div class="neo-card" style="display: flex; align-items: center; gap: 1rem;">
-        <div style="display: flex; align-items: center; justify-content: center; height: 56px; width: 56px; border-radius: 14px; background-color: var(--neo-warning); color: white; box-shadow: var(--neo-shadow-sm);">
-            <i class="fa-solid fa-star" style="font-size: 1.5rem;"></i>
-        </div>
-        <div>
-            <h4 style="font-size: 1.75rem; font-weight: 700; margin: 0; color: var(--neo-warning);"><?= htmlspecialchars($display_grade) ?></h4>
-            <div style="color: var(--neo-text-secondary); font-size: 0.9rem;">Latest Grade</div>
+    <div class="stat-card p-5 sm:col-span-2 xl:col-span-1">
+        <div class="flex items-center gap-4">
+            <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-500 to-orange-500 text-white shadow-lg shadow-amber-500/30">
+                <i class="fa-solid fa-star text-2xl"></i>
+            </div>
+            <div>
+                <p class="text-sm font-semibold uppercase tracking-[0.24em] text-slate-500">Latest grade</p>
+                <h4 class="mt-1 text-3xl font-bold text-slate-900"><?= htmlspecialchars($display_grade) ?></h4>
+            </div>
         </div>
     </div>
 </div>
 
 <!-- Main Grid -->
-<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; grid-auto-flow: dense;">
+<div class="grid gap-6 xl:grid-cols-2">
     <!-- Upcoming Deadlines -->
-    <div class="neo-panel" style="grid-column: 1;">
-        <div class="neo-panel-header">
-            <h3 style="margin: 0; color: var(--neo-text-primary);">Upcoming Deadlines</h3>
+    <div class="glass-card rounded-[1.75rem] overflow-hidden">
+        <div class="flex items-center justify-between border-b border-white/70 bg-white/60 px-6 py-4">
+            <h3 class="text-lg font-semibold text-slate-900">Upcoming deadlines</h3>
+            <span class="rounded-full bg-sky-50 px-3 py-1 text-xs font-semibold text-sky-700">Next 3</span>
         </div>
-        <div class="neo-panel-body">
+        <div class="p-6">
             <?php if (empty($upcoming_deadlines)): ?>
-                <p style="color: var(--neo-text-secondary); font-style: italic; margin: 0;">No upcoming deadlines.</p>
+                <div class="rounded-2xl border border-dashed border-slate-200 bg-white/60 p-6 text-sm text-slate-500">No upcoming deadlines right now.</div>
             <?php else: ?>
-                <div style="display: flex; flex-direction: column; gap: 1rem;">
+                <div class="space-y-3">
                     <?php foreach($upcoming_deadlines as $dl): ?>
-                    <div style="display: flex; align-items: center; justify-content: space-between; padding: 1rem; background-color: var(--neo-bg); border-radius: 12px; box-shadow: var(--neo-inset);">
-                        <div style="display: flex; align-items: center; gap: 0.75rem;">
-                            <i class="fa-regular fa-clock" style="font-size: 1.25rem; color: var(--neo-primary);"></i>
+                    <div class="flex items-center justify-between rounded-2xl border border-white/70 bg-white/70 px-4 py-4 shadow-sm">
+                        <div class="flex items-center gap-3">
+                            <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-sky-50 text-sky-600">
+                                <i class="fa-regular fa-clock"></i>
+                            </div>
                             <div>
-                                <h5 style="font-size: 0.95rem; font-weight: 600; margin: 0; color: var(--neo-text-primary);"><?= htmlspecialchars($dl['title']) ?></h5>
-                                <p style="font-size: 0.85rem; color: var(--neo-text-secondary); margin: 0.25rem 0 0;">Due: <?= date('M d, Y', strtotime($dl['due_date'])) ?></p>
+                                <h5 class="text-sm font-semibold text-slate-900"><?= htmlspecialchars($dl['title']) ?></h5>
+                                <p class="mt-1 text-xs text-slate-500">Due <?= date('M d, Y', strtotime($dl['due_date'])) ?></p>
                             </div>
                         </div>
-                        <a href="/internship-portal/views/student/tasks.php" class="neo-btn neo-btn-primary neo-btn-sm">View</a>
+                        <a href="/internship-portal/views/student/tasks.php" class="rounded-2xl bg-gradient-to-r from-sky-500 to-indigo-600 px-4 py-2 text-xs font-semibold text-white shadow-lg shadow-sky-500/25 transition hover:brightness-110">Open</a>
                     </div>
                     <?php endforeach; ?>
                 </div>
@@ -154,24 +172,26 @@ include __DIR__ . '/../layouts/sidebar.php';
     </div>
 
     <!-- Recent Activity -->
-    <div class="neo-panel" style="grid-column: 2;">
-        <div class="neo-panel-header">
-            <h3 style="margin: 0; color: var(--neo-text-primary);">Recent Activity</h3>
+    <div class="glass-card rounded-[1.75rem] overflow-hidden">
+        <div class="flex items-center justify-between border-b border-white/70 bg-white/60 px-6 py-4">
+            <h3 class="text-lg font-semibold text-slate-900">Recent activity</h3>
+            <span class="rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">Live feed</span>
         </div>
-        <div class="neo-panel-body">
+        <div class="p-6">
             <?php if (empty($recent_activities)): ?>
-                <p style="color: var(--neo-text-secondary); font-style: italic; margin: 0;">No recent activity found.</p>
+                <div class="rounded-2xl border border-dashed border-slate-200 bg-white/60 p-6 text-sm text-slate-500">No recent activity yet.</div>
             <?php else: ?>
-                <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+                <div class="space-y-5">
                     <?php foreach($recent_activities as $act): ?>
-                        <div style="border-left: 2px solid var(--neo-primary); padding-left: 1rem;">
+                        <div class="relative border-l border-sky-200 pl-4">
+                            <div class="absolute -left-[5px] top-1 h-2.5 w-2.5 rounded-full bg-sky-500"></div>
                             <?php if($act['type'] === 'task'): ?>
-                                <p style="font-size: 0.95rem; font-weight: 600; margin: 0; color: var(--neo-text-primary);">Task "<?= htmlspecialchars($act['detail']) ?>" <span class="neo-badge neo-badge-primary"><?= htmlspecialchars($act['status']) ?></span></p>
+                                <p class="text-sm font-semibold text-slate-900">Task "<?= htmlspecialchars($act['detail']) ?>" <span class="ml-2 inline-flex rounded-full bg-sky-50 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-sky-700"><?= htmlspecialchars($act['status']) ?></span></p>
                             <?php else: ?>
-                                <p style="font-size: 0.95rem; font-weight: 600; margin: 0; color: var(--neo-text-primary);">Attendance Logged</p>
-                                <p style="font-size: 0.85rem; color: var(--neo-text-secondary); margin: 0.25rem 0 0;">Marked as <?= htmlspecialchars($act['detail']) ?></p>
+                                <p class="text-sm font-semibold text-slate-900">Attendance logged</p>
+                                <p class="mt-1 text-sm text-slate-500">Marked as <?= htmlspecialchars($act['detail']) ?></p>
                             <?php endif; ?>
-                            <p style="font-size: 0.8rem; color: var(--neo-text-secondary); margin: 0.5rem 0 0;"><?= date('M d, Y g:i A', strtotime($act['date'])) ?></p>
+                            <p class="mt-2 text-xs text-slate-400"><?= date('M d, Y g:i A', strtotime($act['date'])) ?></p>
                         </div>
                     <?php endforeach; ?>
                 </div>

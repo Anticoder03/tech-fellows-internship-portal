@@ -32,19 +32,19 @@ include __DIR__ . '/../layouts/header.php';
 include __DIR__ . '/../layouts/sidebar.php';
 ?>
 
-<div class="mb-6 flex items-center justify-between gap-4">
+<div class="mb-6 flex flex-wrap items-center justify-between gap-4">
     <div>
         <p class="text-sm font-semibold uppercase tracking-[0.3em] text-sky-600">Administration</p>
-        <h3 class="mt-2 text-3xl font-semibold tracking-tight text-slate-900">Assign Mentors</h3>
+        <h3 class="mt-2 text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900">Assign Mentors</h3>
     </div>
 </div>
 
 <div id="alert-box" class="hidden mb-4 rounded-2xl p-4 text-sm"></div>
 
 <div class="glass-card overflow-hidden rounded-[1.75rem]">
-    <div class="flex items-center justify-between border-b border-white/70 bg-white/60 px-6 py-4">
+    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/70 bg-white/60 px-4 sm:px-6 py-4">
         <h4 class="text-lg font-semibold text-slate-900">Active Students</h4>
-        <input type="text" id="searchInput" placeholder="Search student..." class="rounded-2xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-slate-900 outline-none focus:border-sky-400 focus:ring-4 focus:ring-sky-100">
+        <input type="text" id="searchInput" placeholder="Search student..." class="w-full sm:w-auto rounded-2xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-slate-900 outline-none focus:border-sky-400 focus:ring-4 focus:ring-sky-100">
     </div>
     
     <div class="overflow-x-auto">
@@ -78,10 +78,10 @@ include __DIR__ . '/../layouts/sidebar.php';
                                 </span>
                             <?php endif; ?>
                         </td>
-                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
-                            <form class="assign-mentor-form flex items-center space-x-2">
+                        <td class="px-4 sm:px-6 py-4">
+                            <form class="assign-mentor-form flex flex-wrap items-center gap-2">
                                 <input type="hidden" name="student_id" value="<?= $student['student_id'] ?>">
-                                <select name="mentor_id" class="block w-full rounded-2xl border border-slate-200 bg-white/80 px-3 py-1.5 text-sm text-slate-900 outline-none focus:border-sky-400 focus:ring-4 focus:ring-sky-100" required>
+                                <select name="mentor_id" class="flex-1 min-w-[160px] rounded-2xl border border-slate-200 bg-white/80 px-3 py-1.5 text-sm text-slate-900 outline-none focus:border-sky-400 focus:ring-4 focus:ring-sky-100" required>
                                     <option value="">Select Mentor...</option>
                                     <?php foreach ($mentors as $mentor): ?>
                                         <option value="<?= $mentor['mentor_id'] ?>" <?= ($student['mentor_id'] == $mentor['mentor_id']) ? 'selected' : '' ?>>

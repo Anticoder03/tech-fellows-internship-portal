@@ -27,12 +27,12 @@ include __DIR__ . '/../layouts/header.php';
 include __DIR__ . '/../layouts/sidebar.php';
 ?>
 
-<div class="mb-6 flex items-center justify-between gap-4">
+<div class="mb-6 flex flex-wrap items-center justify-between gap-4">
     <div>
         <p class="text-sm font-semibold uppercase tracking-[0.3em] text-sky-600">Administration</p>
-        <h3 class="mt-2 text-3xl font-semibold tracking-tight text-slate-900">System Reports</h3>
+        <h3 class="mt-2 text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900">System Reports</h3>
     </div>
-    <button class="rounded-2xl bg-gradient-to-r from-sky-500 to-indigo-600 px-4 py-2.5 font-semibold text-white shadow-lg shadow-sky-500/25 transition hover:brightness-110" onclick="window.print()">
+    <button class="rounded-2xl bg-gradient-to-r from-sky-500 to-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-sky-500/25 transition hover:brightness-110" onclick="window.print()">
         <i class="fa-solid fa-file-pdf mr-2"></i> Export to PDF
     </button>
 </div>

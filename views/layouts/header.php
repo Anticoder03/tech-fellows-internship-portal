@@ -97,13 +97,67 @@
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
         }
+
+        .app-shell {
+            position: relative;
+            z-index: 1;
+        }
+
+        .section-label {
+            letter-spacing: 0.28em;
+            text-transform: uppercase;
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: #2563eb;
+        }
+
+        .stat-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 1.75rem;
+            border: 1px solid rgba(255, 255, 255, 0.72);
+            background: rgba(255, 255, 255, 0.74);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            box-shadow: 0 18px 45px rgba(15, 23, 42, 0.08);
+        }
+
+        .stat-card::after {
+            content: '';
+            position: absolute;
+            inset: auto -2rem -2rem auto;
+            width: 7rem;
+            height: 7rem;
+            border-radius: 9999px;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.14), transparent 72%);
+            pointer-events: none;
+        }
+
+        .student-nav-item {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .student-nav-item::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.12), rgba(99, 102, 241, 0.04));
+            opacity: 0;
+            transition: opacity 0.2s ease;
+        }
+
+        .student-nav-item:hover::before,
+        .student-nav-item.sidebar-active::before {
+            opacity: 1;
+        }
     </style>
 </head>
-<body class="relative flex h-screen overflow-hidden text-slate-900 antialiased">
+<body class="relative flex h-screen overflow-hidden text-slate-900 antialiased app-shell">
     <div class="fixed inset-0 z-0 pointer-events-none">
         <div class="absolute -top-20 left-1/4 h-64 w-64 rounded-full bg-sky-400/20 blur-3xl"></div>
         <div class="absolute top-1/3 -right-20 h-72 w-72 rounded-full bg-emerald-400/15 blur-3xl"></div>
         <div class="absolute bottom-0 left-0 h-80 w-80 rounded-full bg-indigo-400/10 blur-3xl"></div>
     </div>
     <!-- Mobile sidebar backdrop -->
-    <div x-show="isSidebarOpen" class="fixed inset-0 z-20 transition-opacity bg-slate-950/40 backdrop-blur-sm lg:hidden"></div>
+    <div x-show="isSidebarOpen" class="fixed inset-0 z-20 transition-opacity bg-slate-950/35 backdrop-blur-sm lg:hidden"></div>
